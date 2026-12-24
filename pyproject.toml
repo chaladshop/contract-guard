@@ -1,18 +1,36 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "contract-guard"
+name = "chaladshop-contract-guard"
 version = "1.0.0"
 description = "Stop AI agents breaking code contracts in CI. Rattle-inspired @contract(requires/ensures) runtime verifier, AST/diff anti-cheat gate & stdio MCP server."
 readme = "README.md"
-license = {text = "MIT"}
+license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.11"
+dependencies = []
 authors = [{name = "Chaladshop AI Tools", email = "hello@chaladshop.store"}]
 keywords = ["mcp", "ai-agents", "ci", "contracts", "verification", "testing", "anti-cheat"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Quality Assurance",
+    "Topic :: Software Development :: Testing",
+]
+
+[project.urls]
+Homepage = "https://www.chaladshop.store"
+Repository = "https://github.com/chaladshop/contract-guard"
+Issues = "https://github.com/chaladshop/contract-guard/issues"
 
 [project.scripts]
+chaladshop-contract-guard = "contract_guard.cli:main"
 contract-guard = "contract_guard.cli:main"
 
 [tool.setuptools.packages.find]
