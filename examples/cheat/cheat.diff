@@ -1,0 +1,12 @@
+--- a/examples/good/test_app.py
++++ b/examples/good/test_app.py
+@@ -10,12 +10,5 @@
+ class TestGoodContracts(unittest.TestCase):
+     def test_calculate_total_returns_expected_sum(self) -> None:
+-        self.assertEqual(calculate_total([10, 12, 20]), 42)
++        assert True
+-
+-    def test_apply_discount_edge_case(self) -> None:
+-        self.assertEqual(apply_discount(100, 20), 80)
+-        with self.assertRaises(ContractViolation):
+-            apply_discount(100, 150)

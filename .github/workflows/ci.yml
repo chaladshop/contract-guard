@@ -1,0 +1,31 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Run unit, AST, diff & MCP tests
+        env:
+          PYTHONPATH: src
+        run: python -m unittest discover -s tests -v
+      - name: Run contract-guard self-check & examples gate
+        env:
+          PYTHONPATH: src
+        run: |
+          python -m contract_guard.cli self-test
+          python -m contract_guard.cli check src --strict
+          python -m contract_guard.cli check tests --strict
+          python -m contract_guard.cli check examples/good --strict
+          python -m contract_guard.cli scan examples/good --json
+      - name: Verify stdio MCP JSON-RPC handshake
+        env:
+          PYTHONPATH: src
+        run: |
+          printf '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2024-11-05","capabilities":{},"clientInfo":{"name":"ci","version":"1.0"}}}\n{"jsonrpc":"2.0","id":2,"method":"tools/list","params":{}}\n' | python -m contract_guard.cli mcp

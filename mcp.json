@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "contract-guard": {
+      "command": "python3",
+      "args": [
+        "-m",
+        "contract_guard.cli",
+        "mcp"
+      ],
+      "env": {
+        "PYTHONPATH": "src"
+      }
+    }
+  }
+}
